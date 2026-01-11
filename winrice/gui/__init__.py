@@ -1,0 +1,1 @@
+"""WinRice GUI components."""

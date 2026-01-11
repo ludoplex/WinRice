@@ -1,0 +1,1 @@
+"""WinRice core business logic."""

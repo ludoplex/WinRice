@@ -1,0 +1,368 @@
+# WinRice Settings Schema
+# Central definition for all configurable settings
+# Used by generate.py to create: models.py, widgets.py, settings.py
+
+categories:
+  power:
+    display_name: "Power Settings"
+    settings:
+      power_plan:
+        type: enum
+        options: ["balanced", "high_performance", "power_saver"]
+        default: "high_performance"
+        description: "Windows power plan"
+        system:
+          api: "powercfg"
+          guids:
+            balanced: "381b4222-f694-41f0-9685-ff5bb260df2e"
+            high_performance: "8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c"
+            power_saver: "a1841308-3541-4fab-bc81-f71556f20b4a"
+        gui:
+          widget: combobox
+          label: "Power Plan"
+
+      hibernate_enabled:
+        type: bool
+        default: false
+        description: "Enable system hibernation"
+        system:
+          api: "powercfg"
+          args: "/hibernate {on|off}"
+        gui:
+          widget: checkbox
+          label: "Enable Hibernate"
+
+      sleep_timeout_ac:
+        type: int
+        default: 0
+        min: 0
+        max: 3600
+        description: "Sleep timeout on AC power (0 = never)"
+        system:
+          api: "powercfg"
+          args: "/change standby-timeout-ac {value}"
+        gui:
+          widget: spinbox
+          label: "Sleep Timeout AC (minutes)"
+
+      monitor_timeout_ac:
+        type: int
+        default: 15
+        min: 0
+        max: 3600
+        description: "Monitor timeout on AC power (0 = never)"
+        system:
+          api: "powercfg"
+          args: "/change monitor-timeout-ac {value}"
+        gui:
+          widget: spinbox
+          label: "Monitor Timeout AC (minutes)"
+
+      usb_selective_suspend:
+        type: bool
+        default: false
+        description: "USB selective suspend (disable for gaming peripherals)"
+        system:
+          registry:
+            hive: HKLM
+            path: "SYSTEM\\CurrentControlSet\\Services\\USB\\DisableSelectiveSuspend"
+            value: "DisableSelectiveSuspend"
+            type: REG_DWORD
+        gui:
+          widget: checkbox
+          label: "USB Selective Suspend"
+
+  privacy:
+    display_name: "Privacy Settings"
+    settings:
+      telemetry:
+        type: enum
+        options: ["full", "basic", "security"]
+        default: "security"
+        description: "Windows telemetry/diagnostic data level"
+        system:
+          registry:
+            hive: HKLM
+            path: "SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection"
+            value: "AllowTelemetry"
+            type: REG_DWORD
+            mapping:
+              full: 3
+              basic: 1
+              security: 0
+        gui:
+          widget: combobox
+          label: "Telemetry Level"
+
+      advertising_id:
+        type: bool
+        default: false
+        description: "Enable Windows advertising ID"
+        system:
+          registry:
+            hive: HKCU
+            path: "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo"
+            value: "Enabled"
+            type: REG_DWORD
+        gui:
+          widget: checkbox
+          label: "Advertising ID"
+
+      activity_history:
+        type: bool
+        default: false
+        description: "Store activity history on device"
+        system:
+          registry:
+            hive: HKLM
+            path: "SOFTWARE\\Policies\\Microsoft\\Windows\\System"
+            value: "PublishUserActivities"
+            type: REG_DWORD
+        gui:
+          widget: checkbox
+          label: "Activity History"
+
+      location_services:
+        type: bool
+        default: false
+        description: "Enable location services"
+        system:
+          registry:
+            hive: HKLM
+            path: "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location"
+            value: "Value"
+            type: REG_SZ
+            mapping:
+              true: "Allow"
+              false: "Deny"
+        gui:
+          widget: checkbox
+          label: "Location Services"
+
+  gaming:
+    display_name: "Gaming Settings"
+    settings:
+      game_mode:
+        type: bool
+        default: true
+        description: "Windows Game Mode"
+        system:
+          registry:
+            hive: HKCU
+            path: "Software\\Microsoft\\GameBar"
+            value: "AutoGameModeEnabled"
+            type: REG_DWORD
+        gui:
+          widget: checkbox
+          label: "Game Mode"
+
+      game_bar:
+        type: bool
+        default: false
+        description: "Xbox Game Bar overlay"
+        system:
+          registry:
+            hive: HKCU
+            path: "Software\\Microsoft\\GameBar"
+            value: "UseNexusForGameBarEnabled"
+            type: REG_DWORD
+        gui:
+          widget: checkbox
+          label: "Game Bar"
+
+      game_dvr:
+        type: bool
+        default: false
+        description: "Background recording (Game DVR)"
+        system:
+          registry:
+            hive: HKCU
+            path: "System\\GameConfigStore"
+            value: "GameDVR_Enabled"
+            type: REG_DWORD
+        gui:
+          widget: checkbox
+          label: "Game DVR"
+
+      hags:
+        type: bool
+        default: true
+        description: "Hardware-accelerated GPU scheduling"
+        system:
+          registry:
+            hive: HKLM
+            path: "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers"
+            value: "HwSchMode"
+            type: REG_DWORD
+            mapping:
+              true: 2
+              false: 1
+        gui:
+          widget: checkbox
+          label: "GPU Scheduling (HAGS)"
+
+      mouse_acceleration:
+        type: bool
+        default: false
+        description: "Enhanced pointer precision (mouse acceleration)"
+        system:
+          registry:
+            hive: HKCU
+            path: "Control Panel\\Mouse"
+            value: "MouseSpeed"
+            type: REG_SZ
+            mapping:
+              true: "1"
+              false: "0"
+        gui:
+          widget: checkbox
+          label: "Mouse Acceleration"
+
+      fullscreen_optimizations:
+        type: bool
+        default: false
+        description: "Fullscreen optimizations (disable for older games)"
+        system:
+          registry:
+            hive: HKCU
+            path: "System\\GameConfigStore"
+            value: "GameDVR_FSEBehaviorMode"
+            type: REG_DWORD
+            mapping:
+              true: 0
+              false: 2
+        gui:
+          widget: checkbox
+          label: "Fullscreen Optimizations"
+
+  services:
+    display_name: "Windows Services"
+    settings:
+      xbox_services:
+        type: bool
+        default: false
+        description: "Xbox-related services (XboxGipSvc, XblAuthManager, etc.)"
+        system:
+          services:
+            - XboxGipSvc
+            - XblAuthManager
+            - XblGameSave
+            - XboxNetApiSvc
+        gui:
+          widget: checkbox
+          label: "Xbox Services"
+
+      superfetch:
+        type: bool
+        default: true
+        description: "SysMain (Superfetch) service"
+        system:
+          services:
+            - SysMain
+        gui:
+          widget: checkbox
+          label: "Superfetch (SysMain)"
+
+      search_indexing:
+        type: bool
+        default: true
+        description: "Windows Search indexing service"
+        system:
+          services:
+            - WSearch
+        gui:
+          widget: checkbox
+          label: "Search Indexing"
+
+      print_spooler:
+        type: bool
+        default: true
+        description: "Print Spooler service"
+        system:
+          services:
+            - Spooler
+        gui:
+          widget: checkbox
+          label: "Print Spooler"
+
+  network:
+    display_name: "Network Settings"
+    settings:
+      nagle_algorithm:
+        type: bool
+        default: false
+        description: "Nagle's algorithm (disable for lower latency)"
+        system:
+          registry:
+            hive: HKLM
+            path: "SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces\\*"
+            value: "TcpNoDelay"
+            type: REG_DWORD
+            inverted: true
+        gui:
+          widget: checkbox
+          label: "Nagle's Algorithm"
+
+      network_throttling:
+        type: bool
+        default: false
+        description: "Network throttling index"
+        system:
+          registry:
+            hive: HKLM
+            path: "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile"
+            value: "NetworkThrottlingIndex"
+            type: REG_DWORD
+            mapping:
+              true: 10
+              false: 0xffffffff
+        gui:
+          widget: checkbox
+          label: "Network Throttling"
+
+  explorer:
+    display_name: "Explorer Settings"
+    settings:
+      show_file_extensions:
+        type: bool
+        default: true
+        description: "Show file extensions in Explorer"
+        system:
+          registry:
+            hive: HKCU
+            path: "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced"
+            value: "HideFileExt"
+            type: REG_DWORD
+            inverted: true
+        gui:
+          widget: checkbox
+          label: "Show File Extensions"
+
+      show_hidden_files:
+        type: bool
+        default: true
+        description: "Show hidden files in Explorer"
+        system:
+          registry:
+            hive: HKCU
+            path: "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced"
+            value: "Hidden"
+            type: REG_DWORD
+        gui:
+          widget: checkbox
+          label: "Show Hidden Files"
+
+      classic_context_menu:
+        type: bool
+        default: true
+        description: "Use classic (full) context menu in Windows 11"
+        system:
+          registry:
+            hive: HKCU
+            path: "Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32"
+            value: ""
+            type: REG_SZ
+            create_key: true
+        gui:
+          widget: checkbox
+          label: "Classic Context Menu"
