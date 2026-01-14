@@ -99,6 +99,60 @@ class ExplorerSettings(BaseModel):
     classic_context_menu: bool = True
 
 
+# === Streaming Settings ===
+
+
+class StreamingSettings(BaseModel):
+    """Streaming Settings"""
+
+    ndi_enabled: bool = False
+    obs_studio_mode: bool = False
+    hardware_encoding: bool = True
+    capture_cursor: bool = True
+
+
+# === Display Settings ===
+
+
+class DisplaySettings(BaseModel):
+    """Display Settings"""
+
+    dark_mode: bool = True
+    transparency_effects: bool = True
+    animation_effects: bool = True
+    font_smoothing: bool = True
+    hdr_enabled: bool = False
+
+
+# === Taskbar Settings ===
+
+
+class Taskbaralignment(str, Enum):
+    """Taskbar icon alignment"""
+
+    CENTER = "center"
+    LEFT = "left"
+
+
+class Combinebuttons(str, Enum):
+    """Combine taskbar buttons"""
+
+    ALWAYS = "always"
+    WHEN_FULL = "when_full"
+    NEVER = "never"
+
+
+class TaskbarSettings(BaseModel):
+    """Taskbar Settings"""
+
+    taskbar_alignment: Taskbaralignment = Taskbaralignment.LEFT
+    show_search: bool = True
+    show_task_view: bool = True
+    show_widgets: bool = False
+    show_chat: bool = False
+    combine_buttons: Combinebuttons = Combinebuttons.ALWAYS
+
+
 class Profile(BaseModel):
     """Complete profile containing all settings categories."""
 
@@ -110,6 +164,9 @@ class Profile(BaseModel):
     services: ServicesSettings = Field(default_factory=ServicesSettings)
     network: NetworkSettings = Field(default_factory=NetworkSettings)
     explorer: ExplorerSettings = Field(default_factory=ExplorerSettings)
+    streaming: StreamingSettings = Field(default_factory=StreamingSettings)
+    display: DisplaySettings = Field(default_factory=DisplaySettings)
+    taskbar: TaskbarSettings = Field(default_factory=TaskbarSettings)
 
     def to_ini_dict(self) -> dict[str, dict[str, str]]:
         """Convert profile to INI-compatible dictionary."""
@@ -142,6 +199,18 @@ class Profile(BaseModel):
         result["explorer"] = {
             k: str(v.value if hasattr(v, "value") else v)
             for k, v in self.explorer.model_dump().items()
+        }
+        result["streaming"] = {
+            k: str(v.value if hasattr(v, "value") else v)
+            for k, v in self.streaming.model_dump().items()
+        }
+        result["display"] = {
+            k: str(v.value if hasattr(v, "value") else v)
+            for k, v in self.display.model_dump().items()
+        }
+        result["taskbar"] = {
+            k: str(v.value if hasattr(v, "value") else v)
+            for k, v in self.taskbar.model_dump().items()
         }
         return result
 
@@ -186,6 +255,24 @@ class Profile(BaseModel):
                 **{
                     k: cls._parse_value(k, v, ExplorerSettings)
                     for k, v in data.get("explorer", {}).items()
+                }
+            ),
+            streaming=StreamingSettings(
+                **{
+                    k: cls._parse_value(k, v, StreamingSettings)
+                    for k, v in data.get("streaming", {}).items()
+                }
+            ),
+            display=DisplaySettings(
+                **{
+                    k: cls._parse_value(k, v, DisplaySettings)
+                    for k, v in data.get("display", {}).items()
+                }
+            ),
+            taskbar=TaskbarSettings(
+                **{
+                    k: cls._parse_value(k, v, TaskbarSettings)
+                    for k, v in data.get("taskbar", {}).items()
                 }
             ),
         )

@@ -1,0 +1,1 @@
+"""WinRice test suite."""

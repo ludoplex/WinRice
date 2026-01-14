@@ -546,6 +546,300 @@ def apply_explorer_settings(settings: dict[str, Any]) -> list[SettingResult]:
     return results
 
 
+# === Streaming Settings ===
+
+
+def apply_ndi_enabled(value: bool) -> SettingResult:
+    """Apply NDI Output setting."""
+    reg_value = 1 if value else 0
+    success = set_dword(
+        "HKCU",
+        r"Software\NewTek\NDI",
+        "Enabled",
+        int(reg_value),
+        create_key=True,
+    )
+    return SettingResult(
+        "ndi_enabled", success, "Registry updated" if success else "Failed to update registry"
+    )
+
+
+def apply_obs_studio_mode(value: bool) -> SettingResult:
+    """Apply OBS Optimizations setting."""
+    reg_value = 1 if value else 0
+    success = set_dword(
+        "HKCU",
+        r"Software\OBS Studio\Optimizations",
+        "Enabled",
+        int(reg_value),
+        create_key=True,
+    )
+    return SettingResult(
+        "obs_studio_mode", success, "Registry updated" if success else "Failed to update registry"
+    )
+
+
+def apply_hardware_encoding(value: bool) -> SettingResult:
+    """Apply Hardware Encoding setting."""
+    reg_value = 1 if value else 0
+    success = set_dword(
+        "HKCU",
+        r"Software\Streaming\Encoder",
+        "PreferHardware",
+        int(reg_value),
+        create_key=True,
+    )
+    return SettingResult(
+        "hardware_encoding", success, "Registry updated" if success else "Failed to update registry"
+    )
+
+
+def apply_capture_cursor(value: bool) -> SettingResult:
+    """Apply Capture Cursor setting."""
+    reg_value = 1 if value else 0
+    success = set_dword(
+        "HKCU",
+        r"Software\Microsoft\Windows\CurrentVersion\GameDVR",
+        "CursorCaptureEnabled",
+        int(reg_value),
+        create_key=True,
+    )
+    return SettingResult(
+        "capture_cursor", success, "Registry updated" if success else "Failed to update registry"
+    )
+
+
+def apply_streaming_settings(settings: dict[str, Any]) -> list[SettingResult]:
+    """Apply all Streaming Settings."""
+    results = []
+    if "ndi_enabled" in settings:
+        results.append(apply_ndi_enabled(settings["ndi_enabled"]))
+    if "obs_studio_mode" in settings:
+        results.append(apply_obs_studio_mode(settings["obs_studio_mode"]))
+    if "hardware_encoding" in settings:
+        results.append(apply_hardware_encoding(settings["hardware_encoding"]))
+    if "capture_cursor" in settings:
+        results.append(apply_capture_cursor(settings["capture_cursor"]))
+    return results
+
+
+# === Display Settings ===
+
+
+def apply_dark_mode(value: bool) -> SettingResult:
+    """Apply Dark Mode setting."""
+    reg_value = 0 if value else 1
+    success = set_dword(
+        "HKCU",
+        r"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize",
+        "AppsUseLightTheme",
+        int(reg_value),
+        create_key=True,
+    )
+    return SettingResult(
+        "dark_mode", success, "Registry updated" if success else "Failed to update registry"
+    )
+
+
+def apply_transparency_effects(value: bool) -> SettingResult:
+    """Apply Transparency Effects setting."""
+    reg_value = 1 if value else 0
+    success = set_dword(
+        "HKCU",
+        r"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize",
+        "EnableTransparency",
+        int(reg_value),
+        create_key=True,
+    )
+    return SettingResult(
+        "transparency_effects",
+        success,
+        "Registry updated" if success else "Failed to update registry",
+    )
+
+
+def apply_animation_effects(value: bool) -> SettingResult:
+    """Apply Animation Effects setting."""
+    # Map value to registry value
+    mapping = {True: "1", False: "0"}
+    reg_value = mapping.get(value, "1")
+    success = set_string(
+        "HKCU",
+        r"Control Panel\Desktop\WindowMetrics",
+        "MinAnimate",
+        str(reg_value),
+        create_key=True,
+    )
+    return SettingResult(
+        "animation_effects", success, "Registry updated" if success else "Failed to update registry"
+    )
+
+
+def apply_font_smoothing(value: bool) -> SettingResult:
+    """Apply Font Smoothing setting."""
+    # Map value to registry value
+    mapping = {True: "2", False: "0"}
+    reg_value = mapping.get(value, "2")
+    success = set_string(
+        "HKCU",
+        r"Control Panel\Desktop",
+        "FontSmoothing",
+        str(reg_value),
+        create_key=True,
+    )
+    return SettingResult(
+        "font_smoothing", success, "Registry updated" if success else "Failed to update registry"
+    )
+
+
+def apply_hdr_enabled(value: bool) -> SettingResult:
+    """Apply HDR Mode setting."""
+    reg_value = 1 if value else 0
+    success = set_dword(
+        "HKCU",
+        r"Software\Microsoft\Windows\CurrentVersion\VideoSettings",
+        "EnableHDRForPlayback",
+        int(reg_value),
+        create_key=True,
+    )
+    return SettingResult(
+        "hdr_enabled", success, "Registry updated" if success else "Failed to update registry"
+    )
+
+
+def apply_display_settings(settings: dict[str, Any]) -> list[SettingResult]:
+    """Apply all Display Settings."""
+    results = []
+    if "dark_mode" in settings:
+        results.append(apply_dark_mode(settings["dark_mode"]))
+    if "transparency_effects" in settings:
+        results.append(apply_transparency_effects(settings["transparency_effects"]))
+    if "animation_effects" in settings:
+        results.append(apply_animation_effects(settings["animation_effects"]))
+    if "font_smoothing" in settings:
+        results.append(apply_font_smoothing(settings["font_smoothing"]))
+    if "hdr_enabled" in settings:
+        results.append(apply_hdr_enabled(settings["hdr_enabled"]))
+    return results
+
+
+# === Taskbar Settings ===
+
+
+def apply_taskbar_alignment(value: str) -> SettingResult:
+    """Apply Taskbar Alignment setting."""
+    # Map value to registry value
+    mapping = {"center": 1, "left": 0}
+    reg_value = mapping.get(str(value), 1)
+    success = set_dword(
+        "HKCU",
+        r"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced",
+        "TaskbarAl",
+        int(reg_value),
+        create_key=True,
+    )
+    return SettingResult(
+        "taskbar_alignment", success, "Registry updated" if success else "Failed to update registry"
+    )
+
+
+def apply_show_search(value: bool) -> SettingResult:
+    """Apply Show Search setting."""
+    # Map value to registry value
+    mapping = {True: 2, False: 0}
+    reg_value = mapping.get(value, 2)
+    success = set_dword(
+        "HKCU",
+        r"Software\Microsoft\Windows\CurrentVersion\Search",
+        "SearchboxTaskbarMode",
+        int(reg_value),
+        create_key=True,
+    )
+    return SettingResult(
+        "show_search", success, "Registry updated" if success else "Failed to update registry"
+    )
+
+
+def apply_show_task_view(value: bool) -> SettingResult:
+    """Apply Task View Button setting."""
+    reg_value = 1 if value else 0
+    success = set_dword(
+        "HKCU",
+        r"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced",
+        "ShowTaskViewButton",
+        int(reg_value),
+        create_key=True,
+    )
+    return SettingResult(
+        "show_task_view", success, "Registry updated" if success else "Failed to update registry"
+    )
+
+
+def apply_show_widgets(value: bool) -> SettingResult:
+    """Apply Widgets Button setting."""
+    reg_value = 1 if value else 0
+    success = set_dword(
+        "HKCU",
+        r"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced",
+        "TaskbarDa",
+        int(reg_value),
+        create_key=True,
+    )
+    return SettingResult(
+        "show_widgets", success, "Registry updated" if success else "Failed to update registry"
+    )
+
+
+def apply_show_chat(value: bool) -> SettingResult:
+    """Apply Chat Button setting."""
+    reg_value = 1 if value else 0
+    success = set_dword(
+        "HKCU",
+        r"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced",
+        "TaskbarMn",
+        int(reg_value),
+        create_key=True,
+    )
+    return SettingResult(
+        "show_chat", success, "Registry updated" if success else "Failed to update registry"
+    )
+
+
+def apply_combine_buttons(value: str) -> SettingResult:
+    """Apply Combine Buttons setting."""
+    # Map value to registry value
+    mapping = {"always": 0, "when_full": 1, "never": 2}
+    reg_value = mapping.get(str(value), 0)
+    success = set_dword(
+        "HKCU",
+        r"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced",
+        "TaskbarGlomLevel",
+        int(reg_value),
+        create_key=True,
+    )
+    return SettingResult(
+        "combine_buttons", success, "Registry updated" if success else "Failed to update registry"
+    )
+
+
+def apply_taskbar_settings(settings: dict[str, Any]) -> list[SettingResult]:
+    """Apply all Taskbar Settings."""
+    results = []
+    if "taskbar_alignment" in settings:
+        results.append(apply_taskbar_alignment(settings["taskbar_alignment"]))
+    if "show_search" in settings:
+        results.append(apply_show_search(settings["show_search"]))
+    if "show_task_view" in settings:
+        results.append(apply_show_task_view(settings["show_task_view"]))
+    if "show_widgets" in settings:
+        results.append(apply_show_widgets(settings["show_widgets"]))
+    if "show_chat" in settings:
+        results.append(apply_show_chat(settings["show_chat"]))
+    if "combine_buttons" in settings:
+        results.append(apply_combine_buttons(settings["combine_buttons"]))
+    return results
+
+
 def apply_all_settings(profile_data: dict[str, dict[str, Any]]) -> dict[str, list[SettingResult]]:
     """Apply all settings from a profile dictionary."""
     results = {}
@@ -561,6 +855,12 @@ def apply_all_settings(profile_data: dict[str, dict[str, Any]]) -> dict[str, lis
         results["network"] = apply_network_settings(profile_data["network"])
     if "explorer" in profile_data:
         results["explorer"] = apply_explorer_settings(profile_data["explorer"])
+    if "streaming" in profile_data:
+        results["streaming"] = apply_streaming_settings(profile_data["streaming"])
+    if "display" in profile_data:
+        results["display"] = apply_display_settings(profile_data["display"])
+    if "taskbar" in profile_data:
+        results["taskbar"] = apply_taskbar_settings(profile_data["taskbar"])
     return results
 
 

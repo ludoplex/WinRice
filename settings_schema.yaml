@@ -366,3 +366,241 @@ categories:
         gui:
           widget: checkbox
           label: "Classic Context Menu"
+
+  streaming:
+    display_name: "Streaming Settings"
+    settings:
+      ndi_enabled:
+        type: bool
+        default: false
+        description: "Enable NDI output for multi-PC streaming"
+        system:
+          registry:
+            hive: HKCU
+            path: "Software\\NewTek\\NDI"
+            value: "Enabled"
+            type: REG_DWORD
+        gui:
+          widget: checkbox
+          label: "NDI Output"
+
+      obs_studio_mode:
+        type: bool
+        default: false
+        description: "Optimize system for OBS Studio streaming"
+        system:
+          registry:
+            hive: HKCU
+            path: "Software\\OBS Studio\\Optimizations"
+            value: "Enabled"
+            type: REG_DWORD
+        gui:
+          widget: checkbox
+          label: "OBS Optimizations"
+
+      hardware_encoding:
+        type: bool
+        default: true
+        description: "Prefer hardware encoding (NVENC/AMF/QSV)"
+        system:
+          registry:
+            hive: HKCU
+            path: "Software\\Streaming\\Encoder"
+            value: "PreferHardware"
+            type: REG_DWORD
+        gui:
+          widget: checkbox
+          label: "Hardware Encoding"
+
+      capture_cursor:
+        type: bool
+        default: true
+        description: "Include cursor in screen captures"
+        system:
+          registry:
+            hive: HKCU
+            path: "Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR"
+            value: "CursorCaptureEnabled"
+            type: REG_DWORD
+        gui:
+          widget: checkbox
+          label: "Capture Cursor"
+
+  display:
+    display_name: "Display Settings"
+    settings:
+      dark_mode:
+        type: bool
+        default: true
+        description: "Use dark mode for apps and system"
+        system:
+          registry:
+            hive: HKCU
+            path: "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize"
+            value: "AppsUseLightTheme"
+            type: REG_DWORD
+            inverted: true
+        gui:
+          widget: checkbox
+          label: "Dark Mode"
+
+      transparency_effects:
+        type: bool
+        default: true
+        description: "Enable transparency effects"
+        system:
+          registry:
+            hive: HKCU
+            path: "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize"
+            value: "EnableTransparency"
+            type: REG_DWORD
+        gui:
+          widget: checkbox
+          label: "Transparency Effects"
+
+      animation_effects:
+        type: bool
+        default: true
+        description: "Enable window animation effects"
+        system:
+          registry:
+            hive: HKCU
+            path: "Control Panel\\Desktop\\WindowMetrics"
+            value: "MinAnimate"
+            type: REG_SZ
+            mapping:
+              true: "1"
+              false: "0"
+        gui:
+          widget: checkbox
+          label: "Animation Effects"
+
+      font_smoothing:
+        type: bool
+        default: true
+        description: "Enable ClearType font smoothing"
+        system:
+          registry:
+            hive: HKCU
+            path: "Control Panel\\Desktop"
+            value: "FontSmoothing"
+            type: REG_SZ
+            mapping:
+              true: "2"
+              false: "0"
+        gui:
+          widget: checkbox
+          label: "Font Smoothing"
+
+      hdr_enabled:
+        type: bool
+        default: false
+        description: "Enable HDR display mode"
+        system:
+          registry:
+            hive: HKCU
+            path: "Software\\Microsoft\\Windows\\CurrentVersion\\VideoSettings"
+            value: "EnableHDRForPlayback"
+            type: REG_DWORD
+        gui:
+          widget: checkbox
+          label: "HDR Mode"
+
+  taskbar:
+    display_name: "Taskbar Settings"
+    settings:
+      taskbar_alignment:
+        type: enum
+        options: ["center", "left"]
+        default: "left"
+        description: "Taskbar icon alignment"
+        system:
+          registry:
+            hive: HKCU
+            path: "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced"
+            value: "TaskbarAl"
+            type: REG_DWORD
+            mapping:
+              center: 1
+              left: 0
+        gui:
+          widget: combobox
+          label: "Taskbar Alignment"
+
+      show_search:
+        type: bool
+        default: true
+        description: "Show search box on taskbar"
+        system:
+          registry:
+            hive: HKCU
+            path: "Software\\Microsoft\\Windows\\CurrentVersion\\Search"
+            value: "SearchboxTaskbarMode"
+            type: REG_DWORD
+            mapping:
+              true: 2
+              false: 0
+        gui:
+          widget: checkbox
+          label: "Show Search"
+
+      show_task_view:
+        type: bool
+        default: true
+        description: "Show Task View button"
+        system:
+          registry:
+            hive: HKCU
+            path: "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced"
+            value: "ShowTaskViewButton"
+            type: REG_DWORD
+        gui:
+          widget: checkbox
+          label: "Task View Button"
+
+      show_widgets:
+        type: bool
+        default: false
+        description: "Show Widgets button"
+        system:
+          registry:
+            hive: HKCU
+            path: "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced"
+            value: "TaskbarDa"
+            type: REG_DWORD
+        gui:
+          widget: checkbox
+          label: "Widgets Button"
+
+      show_chat:
+        type: bool
+        default: false
+        description: "Show Chat (Teams) button"
+        system:
+          registry:
+            hive: HKCU
+            path: "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced"
+            value: "TaskbarMn"
+            type: REG_DWORD
+        gui:
+          widget: checkbox
+          label: "Chat Button"
+
+      combine_buttons:
+        type: enum
+        options: ["always", "when_full", "never"]
+        default: "always"
+        description: "Combine taskbar buttons"
+        system:
+          registry:
+            hive: HKCU
+            path: "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced"
+            value: "TaskbarGlomLevel"
+            type: REG_DWORD
+            mapping:
+              always: 0
+              when_full: 1
+              never: 2
+        gui:
+          widget: combobox
+          label: "Combine Buttons"

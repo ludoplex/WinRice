@@ -165,8 +165,11 @@ class WinRiceApp(tk.Tk):
             "power": "Power",
             "privacy": "Privacy",
             "gaming": "Gaming",
+            "streaming": "Streaming",
             "services": "Services",
             "network": "Network",
+            "display": "Display",
+            "taskbar": "Taskbar",
             "explorer": "Explorer",
         }
 

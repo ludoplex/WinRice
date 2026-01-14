@@ -382,6 +382,206 @@ class ExplorerPanel(SettingsPanel):
         self.columnconfigure(1, weight=1)
 
 
+class StreamingPanel(SettingsPanel):
+    """Streaming Settings panel."""
+
+    def __init__(self, parent: tk.Widget, on_change: OnChangeCallback):
+        super().__init__(parent, "Streaming Settings", on_change)
+        self._create_widgets()
+
+    def _create_widgets(self) -> None:
+        row = 0
+
+        # NDI Output
+        self.variables["ndi_enabled"] = tk.BooleanVar(value=False)
+        ttk.Checkbutton(
+            self,
+            text="NDI Output",
+            variable=self.variables["ndi_enabled"],
+            command=lambda: self._notify_change("ndi_enabled"),
+        ).grid(row=row, column=0, columnspan=2, sticky="w", pady=2)
+        row += 1
+
+        # OBS Optimizations
+        self.variables["obs_studio_mode"] = tk.BooleanVar(value=False)
+        ttk.Checkbutton(
+            self,
+            text="OBS Optimizations",
+            variable=self.variables["obs_studio_mode"],
+            command=lambda: self._notify_change("obs_studio_mode"),
+        ).grid(row=row, column=0, columnspan=2, sticky="w", pady=2)
+        row += 1
+
+        # Hardware Encoding
+        self.variables["hardware_encoding"] = tk.BooleanVar(value=True)
+        ttk.Checkbutton(
+            self,
+            text="Hardware Encoding",
+            variable=self.variables["hardware_encoding"],
+            command=lambda: self._notify_change("hardware_encoding"),
+        ).grid(row=row, column=0, columnspan=2, sticky="w", pady=2)
+        row += 1
+
+        # Capture Cursor
+        self.variables["capture_cursor"] = tk.BooleanVar(value=True)
+        ttk.Checkbutton(
+            self,
+            text="Capture Cursor",
+            variable=self.variables["capture_cursor"],
+            command=lambda: self._notify_change("capture_cursor"),
+        ).grid(row=row, column=0, columnspan=2, sticky="w", pady=2)
+        row += 1
+
+        # Configure column weights
+        self.columnconfigure(1, weight=1)
+
+
+class DisplayPanel(SettingsPanel):
+    """Display Settings panel."""
+
+    def __init__(self, parent: tk.Widget, on_change: OnChangeCallback):
+        super().__init__(parent, "Display Settings", on_change)
+        self._create_widgets()
+
+    def _create_widgets(self) -> None:
+        row = 0
+
+        # Dark Mode
+        self.variables["dark_mode"] = tk.BooleanVar(value=True)
+        ttk.Checkbutton(
+            self,
+            text="Dark Mode",
+            variable=self.variables["dark_mode"],
+            command=lambda: self._notify_change("dark_mode"),
+        ).grid(row=row, column=0, columnspan=2, sticky="w", pady=2)
+        row += 1
+
+        # Transparency Effects
+        self.variables["transparency_effects"] = tk.BooleanVar(value=True)
+        ttk.Checkbutton(
+            self,
+            text="Transparency Effects",
+            variable=self.variables["transparency_effects"],
+            command=lambda: self._notify_change("transparency_effects"),
+        ).grid(row=row, column=0, columnspan=2, sticky="w", pady=2)
+        row += 1
+
+        # Animation Effects
+        self.variables["animation_effects"] = tk.BooleanVar(value=True)
+        ttk.Checkbutton(
+            self,
+            text="Animation Effects",
+            variable=self.variables["animation_effects"],
+            command=lambda: self._notify_change("animation_effects"),
+        ).grid(row=row, column=0, columnspan=2, sticky="w", pady=2)
+        row += 1
+
+        # Font Smoothing
+        self.variables["font_smoothing"] = tk.BooleanVar(value=True)
+        ttk.Checkbutton(
+            self,
+            text="Font Smoothing",
+            variable=self.variables["font_smoothing"],
+            command=lambda: self._notify_change("font_smoothing"),
+        ).grid(row=row, column=0, columnspan=2, sticky="w", pady=2)
+        row += 1
+
+        # HDR Mode
+        self.variables["hdr_enabled"] = tk.BooleanVar(value=False)
+        ttk.Checkbutton(
+            self,
+            text="HDR Mode",
+            variable=self.variables["hdr_enabled"],
+            command=lambda: self._notify_change("hdr_enabled"),
+        ).grid(row=row, column=0, columnspan=2, sticky="w", pady=2)
+        row += 1
+
+        # Configure column weights
+        self.columnconfigure(1, weight=1)
+
+
+class TaskbarPanel(SettingsPanel):
+    """Taskbar Settings panel."""
+
+    def __init__(self, parent: tk.Widget, on_change: OnChangeCallback):
+        super().__init__(parent, "Taskbar Settings", on_change)
+        self._create_widgets()
+
+    def _create_widgets(self) -> None:
+        row = 0
+
+        # Taskbar Alignment
+        ttk.Label(self, text="Taskbar Alignment:").grid(row=row, column=0, sticky="w", pady=2)
+        self.variables["taskbar_alignment"] = tk.StringVar(value="left")
+        combo = ttk.Combobox(
+            self,
+            textvariable=self.variables["taskbar_alignment"],
+            values=["center", "left"],
+            state="readonly",
+            width=20,
+        )
+        combo.grid(row=row, column=1, sticky="w", padx=(10, 0), pady=2)
+        combo.bind("<<ComboboxSelected>>", lambda e: self._notify_change("taskbar_alignment"))
+        row += 1
+
+        # Show Search
+        self.variables["show_search"] = tk.BooleanVar(value=True)
+        ttk.Checkbutton(
+            self,
+            text="Show Search",
+            variable=self.variables["show_search"],
+            command=lambda: self._notify_change("show_search"),
+        ).grid(row=row, column=0, columnspan=2, sticky="w", pady=2)
+        row += 1
+
+        # Task View Button
+        self.variables["show_task_view"] = tk.BooleanVar(value=True)
+        ttk.Checkbutton(
+            self,
+            text="Task View Button",
+            variable=self.variables["show_task_view"],
+            command=lambda: self._notify_change("show_task_view"),
+        ).grid(row=row, column=0, columnspan=2, sticky="w", pady=2)
+        row += 1
+
+        # Widgets Button
+        self.variables["show_widgets"] = tk.BooleanVar(value=False)
+        ttk.Checkbutton(
+            self,
+            text="Widgets Button",
+            variable=self.variables["show_widgets"],
+            command=lambda: self._notify_change("show_widgets"),
+        ).grid(row=row, column=0, columnspan=2, sticky="w", pady=2)
+        row += 1
+
+        # Chat Button
+        self.variables["show_chat"] = tk.BooleanVar(value=False)
+        ttk.Checkbutton(
+            self,
+            text="Chat Button",
+            variable=self.variables["show_chat"],
+            command=lambda: self._notify_change("show_chat"),
+        ).grid(row=row, column=0, columnspan=2, sticky="w", pady=2)
+        row += 1
+
+        # Combine Buttons
+        ttk.Label(self, text="Combine Buttons:").grid(row=row, column=0, sticky="w", pady=2)
+        self.variables["combine_buttons"] = tk.StringVar(value="always")
+        combo = ttk.Combobox(
+            self,
+            textvariable=self.variables["combine_buttons"],
+            values=["always", "when_full", "never"],
+            state="readonly",
+            width=20,
+        )
+        combo.grid(row=row, column=1, sticky="w", padx=(10, 0), pady=2)
+        combo.bind("<<ComboboxSelected>>", lambda e: self._notify_change("combine_buttons"))
+        row += 1
+
+        # Configure column weights
+        self.columnconfigure(1, weight=1)
+
+
 def create_all_panels(
     parent: tk.Widget,
     on_change: OnChangeCallback,
@@ -394,4 +594,7 @@ def create_all_panels(
         "services": ServicesPanel(parent, on_change),
         "network": NetworkPanel(parent, on_change),
         "explorer": ExplorerPanel(parent, on_change),
+        "streaming": StreamingPanel(parent, on_change),
+        "display": DisplayPanel(parent, on_change),
+        "taskbar": TaskbarPanel(parent, on_change),
     }
